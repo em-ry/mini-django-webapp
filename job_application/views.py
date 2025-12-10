@@ -1,5 +1,6 @@
 from .forms import ApplicationForm
 from django.shortcuts import render
+from .models import Form
 
 
 def index(request):
@@ -12,6 +13,8 @@ def index(request):
             email = form.cleaned_data["email"]
             date = form.cleaned_data["date"]
             occupation = form.cleaned_data["occupation"]
-            print(first_name)
+
+            Form.objects.create(first_name=first_name, last_name=last_name,
+                                email=email, date=date, occupation=occupation)
 
     return render(request, "index.html")
